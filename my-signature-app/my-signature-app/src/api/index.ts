@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: 'https://document-signature-qnbu.onrender.com',
+  baseURL: 'http://localhost:5000/api',
 });
 
 // Interceptor to attach JWT token to every request automatically
@@ -10,7 +10,7 @@ api.interceptors.request.use((config) => {
   if (token) config.headers.Authorization = `Bearer ${token}`;
   return config;
 });
-
+  
 export default api;
 
 // --- Authentication ---
